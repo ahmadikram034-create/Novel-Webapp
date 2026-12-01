@@ -1,1 +1,585 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KaryaStudio — Ruang Penulisan Novel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-app: #f8fafc;
+      --bg-sidebar: #ffffff;
+      --bg-editor: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #4f46e5;
+      --accent-soft: #eef2ff;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
 
+    [data-theme="sepia"] {
+      --bg-app: #f4ecd8;
+      --bg-sidebar: #efe4ca;
+      --bg-editor: #fbf5e6;
+      --text-main: #433422;
+      --text-muted: #7c6a53;
+      --border: #dfd1b5;
+      --accent: #9a5b25;
+      --accent-soft: #eadbc0;
+      --shadow: 0 4px 20px rgba(67, 52, 34, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #0f172a;
+      --bg-sidebar: #1e293b;
+      --bg-editor: #131c31;
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --accent: #818cf8;
+      --accent-soft: #1e2542;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      height: 100vh;
+      display: flex;
+      overflow: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 20px 16px;
+      transition: all 0.25s ease;
+    }
+
+    .sidebar.hidden {
+      margin-left: -280px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand h1 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .novel-title-input {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+
+    .novel-title-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--bg-app);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+      background: var(--bg-app);
+      padding: 4px;
+      border-radius: 8px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-sidebar);
+      color: var(--text-main);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .chapter-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .chapter-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      transition: background 0.15s;
+    }
+
+    .chapter-item:hover {
+      background: var(--bg-app);
+      color: var(--text-main);
+    }
+
+    .chapter-item.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .delete-chap {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      opacity: 0.6;
+    }
+
+    .delete-chap:hover {
+      opacity: 1;
+      color: #ef4444;
+    }
+
+    .btn-primary {
+      margin-top: 12px;
+      width: 100%;
+      padding: 10px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .notes-area {
+      flex: 1;
+      display: none;
+      flex-direction: column;
+    }
+
+    .notes-area textarea {
+      flex: 1;
+      width: 100%;
+      resize: none;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .notes-area textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Main Workspace */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    .topbar {
+      height: 58px;
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-sidebar);
+    }
+
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .save-status {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .editor-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 36px 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .paper {
+      width: 100%;
+      max-width: 760px;
+      background: var(--bg-editor);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 48px 56px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      min-height: 82vh;
+    }
+
+    .chapter-title-input {
+      font-family: 'Lora', serif;
+      font-size: 1.85rem;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      margin-bottom: 24px;
+      width: 100%;
+    }
+
+    .chapter-title-input:focus {
+      outline: none;
+    }
+
+    .story-editor {
+      flex: 1;
+      font-family: 'Lora', serif;
+      font-size: 1.12rem;
+      line-height: 1.85;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      resize: none;
+      width: 100%;
+    }
+
+    .story-editor:focus {
+      outline: none;
+    }
+
+    /* Footer Stats */
+    .statusbar {
+      height: 40px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-sidebar);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .goal-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-bar {
+      width: 120px;
+      height: 6px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        position: absolute;
+        z-index: 20;
+        height: 100%;
+      }
+      .paper {
+        padding: 28px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <h1>✍️ KaryaStudio</h1>
+    </div>
+
+    <input type="text" id="novelTitle" class="novel-title-input" value="Judul Novel Baharu" placeholder="Nama Novel..." />
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('chapters', this)">Senarai Bab</button>
+      <button class="tab-btn" onclick="switchTab('notes', this)">Nota & Watak</button>
+    </div>
+
+    <div id="chaptersPanel" style="display:flex; flex-direction:column; flex:1; overflow:hidden;">
+      <div class="chapter-list" id="chapterList"></div>
+      <button class="btn-primary" onclick="addChapter()">+ Tambah Bab Baharu</button>
+    </div>
+
+    <div id="notesPanel" class="notes-area">
+      <textarea id="characterNotes" placeholder="Catat profil watak, lokasi, atau rangka plot di sini supaya mudah dirujuk semasa menulis..."></textarea>
+    </div>
+  </aside>
+
+  <!-- Main Editor -->
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn" onclick="toggleSidebar()">☰ Menu</button>
+        <span class="save-status" id="saveStatus">Disimpan automatik</span>
+      </div>
+
+      <div class="topbar-right">
+        <button class="icon-btn" onclick="setTheme('light')">☀️ Cerah</button>
+        <button class="icon-btn" onclick="setTheme('sepia')">📜 Sepia</button>
+        <button class="icon-btn" onclick="setTheme('dark')">🌙 Gelap</button>
+        <button class="icon-btn" onclick="exportTxt()">⬇ Eksport .TXT</button>
+      </div>
+    </header>
+
+    <section class="editor-container">
+      <div class="paper">
+        <input type="text" id="chapterTitle" class="chapter-title-input" placeholder="Tajuk Bab..." />
+        <textarea id="storyContent" class="story-editor" placeholder="Mulakan kisah anda di sini..."></textarea>
+      </div>
+    </section>
+
+    <footer class="statusbar">
+      <div id="statsText">0 patah perkataan · 0 aksara · ~0 minit bacaan</div>
+      <div class="goal-wrap">
+        <span id="goalLabel">Sasaran: 0 / 1,000</span>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'karyastudio_data_v1';
+    let appData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+      novelTitle: 'Jejak Di Awan',
+      theme: 'light',
+      notes: 'Watak Utama:\n- Arif (22): Seorang perantau yang gemar mencatat kisah perjalanan.\n\nLatar Tempat:\n- Stesen Kereta Api Lama',
+      activeChapterId: 1,
+      chapters: [
+        {
+          id: 1,
+          title: 'Bab 1: Permulaan Langkah',
+          content: 'Hujan renyai mula membasahi kaki lima stesen itu ketika jam menunjukkan tepat pukul tujuh pagi...'
+        }
+      ]
+    };
+
+    const novelTitleEl = document.getElementById('novelTitle');
+    const chapterListEl = document.getElementById('chapterList');
+    const chapterTitleEl = document.getElementById('chapterTitle');
+    const storyContentEl = document.getElementById('storyContent');
+    const characterNotesEl = document.getElementById('characterNotes');
+    const saveStatusEl = document.getElementById('saveStatus');
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      saveStatusEl.textContent = 'Disimpan · ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function setTheme(theme) {
+      appData.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme === 'light' ? '' : theme);
+      saveData();
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('hidden');
+    }
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('chaptersPanel').style.display = tab === 'chapters' ? 'flex' : 'none';
+      document.getElementById('notesPanel').style.display = tab === 'notes' ? 'flex' : 'none';
+    }
+
+    function renderChapters() {
+      chapterListEl.innerHTML = '';
+      appData.chapters.forEach(chap => {
+        const div = document.createElement('div');
+        div.className = 'chapter-item' + (chap.id === appData.activeChapterId ? ' active' : '');
+        div.innerHTML = `
+          <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${chap.title || 'Bab Tanpa Tajuk'}</span>
+          ${appData.chapters.length > 1 ? `<button class="delete-chap" onclick="deleteChapter(event, ${chap.id})">✕</button>` : ''}
+        `;
+        div.onclick = () => selectChapter(chap.id);
+        chapterListEl.appendChild(div);
+      });
+    }
+
+    function selectChapter(id) {
+      appData.activeChapterId = id;
+      const current = appData.chapters.find(c => c.id === id);
+      if (current) {
+        chapterTitleEl.value = current.title;
+        storyContentEl.value = current.content;
+        updateStats();
+      }
+      renderChapters();
+      saveData();
+    }
+
+    function addChapter() {
+      const nextNum = appData.chapters.length + 1;
+      const newChap = {
+        id: Date.now(),
+        title: `Bab ${nextNum}: Tajuk Baharu`,
+        content: ''
+      };
+      appData.chapters.push(newChap);
+      selectChapter(newChap.id);
+    }
+
+    function deleteChapter(e, id) {
+      e.stopPropagation();
+      if (!confirm('Padam bab ini?')) return;
+      appData.chapters = appData.chapters.filter(c => c.id !== id);
+      if (appData.activeChapterId === id) {
+        appData.activeChapterId = appData.chapters[0].id;
+      }
+      selectChapter(appData.activeChapterId);
+    }
+
+    function updateStats() {
+      const text = storyContentEl.value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      const chars = storyContentEl.value.length;
+      const readMins = Math.max(1, Math.ceil(words / 200));
+
+      document.getElementById('statsText').textContent =
+        `${words.toLocaleString()} patah perkataan · ${chars.toLocaleString()} aksara · ~${words === 0 ? 0 : readMins} minit bacaan`;
+
+      const goal = 1000;
+      const pct = Math.min(100, Math.round((words / goal) * 100));
+      document.getElementById('goalLabel').textContent = `Sasaran: ${words.toLocaleString()} / 1,000`;
+      document.getElementById('progressFill').style.width = pct + '%';
+    }
+
+    function exportTxt() {
+      let fullText = `${appData.novelTitle.toUpperCase()}\n====================================\n\n`;
+      appData.chapters.forEach(c => {
+        fullText += `${c.title}\n------------------------------------\n${c.content}\n\n\n`;
+      });
+
+      const blob = new Blob([fullText], { type: 'text/plain;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `${appData.novelTitle.replace(/\s+/g, '_')}.txt`;
+      link.click();
+    }
+
+    // Event Listeners
+    novelTitleEl.addEventListener('input', (e) => {
+      appData.novelTitle = e.target.value;
+      saveData();
+    });
+
+    chapterTitleEl.addEventListener('input', (e) => {
+      const current = appData.chapters.find(c => c.id === appData.activeChapterId);
+      if (current) {
+        current.title = e.target.value;
+        renderChapters();
+        saveData();
+      }
+    });
+
+    storyContentEl.addEventListener('input', (e) => {
+      const current = appData.chapters.find(c => c.id === appData.activeChapterId);
+      if (current) {
+        current.content = e.target.value;
+        updateStats();
+        saveData();
+      }
+    });
+
+    characterNotesEl.addEventListener('input', (e) => {
+      appData.notes = e.target.value;
+      saveData();
+    });
+
+    // Init
+    novelTitleEl.value = appData.novelTitle;
+    characterNotesEl.value = appData.notes;
+    setTheme(appData.theme);
+    selectChapter(appData.activeChapterId);
+  </script>
+</body>
+</html>
