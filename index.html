@@ -1,47 +1,53 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="ms" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KaryaStudio — Ruang Penulisan Novel</title>
+  <title>KaryaStudio OS — Ruang Penulisan Novel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-app: #f8fafc;
-      --bg-sidebar: #ffffff;
-      --bg-editor: #ffffff;
-      --text-main: #1e293b;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --accent: #4f46e5;
-      --accent-soft: #eef2ff;
-      --shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      --bg-app: #0b0f19;
+      --bg-sidebar: #111827;
+      --bg-card: #1f2937;
+      --bg-editor: #0f1624;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #1f2937;
+      --border-hover: #374151;
+      --accent: #818cf8;
+      --accent-soft: rgba(129, 140, 248, 0.14);
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
     }
 
     [data-theme="sepia"] {
       --bg-app: #f4ecd8;
       --bg-sidebar: #efe4ca;
+      --bg-card: #e6d7b9;
       --bg-editor: #fbf5e6;
       --text-main: #433422;
       --text-muted: #7c6a53;
       --border: #dfd1b5;
+      --border-hover: #cbb996;
       --accent: #9a5b25;
-      --accent-soft: #eadbc0;
-      --shadow: 0 4px 20px rgba(67, 52, 34, 0.06);
+      --accent-soft: rgba(154, 91, 37, 0.14);
+      --shadow: 0 4px 20px rgba(67, 52, 34, 0.08);
     }
 
-    [data-theme="dark"] {
-      --bg-app: #0f172a;
-      --bg-sidebar: #1e293b;
-      --bg-editor: #131c31;
-      --text-main: #e2e8f0;
-      --text-muted: #94a3b8;
-      --border: #334155;
-      --accent: #818cf8;
-      --accent-soft: #1e2542;
-      --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    [data-theme="light"] {
+      --bg-app: #f8fafc;
+      --bg-sidebar: #ffffff;
+      --bg-card: #f1f5f9;
+      --bg-editor: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-hover: #cbd5e1;
+      --accent: #4f46e5;
+      --accent-soft: #eef2ff;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
     }
 
     * {
@@ -60,6 +66,17 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
+    svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
     /* Sidebar */
     .sidebar {
       width: 280px;
@@ -67,8 +84,8 @@
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      padding: 20px 16px;
-      transition: all 0.25s ease;
+      padding: 16px 14px;
+      transition: margin-left 0.25s ease;
     }
 
     .sidebar.hidden {
@@ -79,42 +96,55 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 20px;
-      padding-bottom: 14px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
     }
 
-    .brand h1 {
-      font-size: 1.05rem;
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
       font-weight: 600;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-badge {
+      font-size: 0.65rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
     }
 
     .novel-title-input {
       width: 100%;
-      background: transparent;
-      border: 1px solid transparent;
-      border-radius: 6px;
-      padding: 6px 8px;
-      font-size: 0.95rem;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--text-main);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .novel-title-input:focus {
       outline: none;
       border-color: var(--accent);
-      background: var(--bg-app);
     }
 
+    /* Navigation Tabs */
     .tabs {
       display: flex;
-      gap: 6px;
-      margin-bottom: 14px;
+      gap: 4px;
+      margin-bottom: 12px;
       background: var(--bg-app);
       padding: 4px;
       border-radius: 8px;
+      border: 1px solid var(--border);
     }
 
     .tab-btn {
@@ -122,75 +152,182 @@
       border: none;
       background: transparent;
       color: var(--text-muted);
-      padding: 6px;
-      font-size: 0.8rem;
+      padding: 6px 4px;
+      font-size: 0.76rem;
       font-weight: 500;
       border-radius: 6px;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s;
     }
 
     .tab-btn.active {
-      background: var(--bg-sidebar);
+      background: var(--bg-card);
       color: var(--text-main);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
     }
 
+    /* View Switcher (Small Icons vs List) */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      padding: 0 2px;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .view-toggle {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .view-toggle:hover, .view-toggle.active {
+      color: var(--text-main);
+      border-color: var(--accent);
+    }
+
+    /* Chapter Container: Small Icons Grid Mode (Default) */
     .chapter-list {
       flex: 1;
       overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-auto-rows: max-content;
+      gap: 8px;
+      padding-right: 2px;
+    }
+
+    /* Chapter Container: List Mode */
+    .chapter-list.list-view {
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
     .chapter-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 12px;
+      position: relative;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
       border-radius: 8px;
+      padding: 10px 8px;
       cursor: pointer;
-      font-size: 0.88rem;
       color: var(--text-muted);
-      transition: background 0.15s;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+
+    .chapter-list.list-view .chapter-item {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+      padding: 9px 10px;
     }
 
     .chapter-item:hover {
-      background: var(--bg-app);
+      border-color: var(--border-hover);
       color: var(--text-main);
+      background: var(--bg-card);
     }
 
     .chapter-item.active {
       background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text-main);
+    }
+
+    .chap-icon-box {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       color: var(--accent);
+    }
+
+    .chapter-list.list-view .chap-icon-box {
+      width: 22px;
+      height: 22px;
+    }
+
+    .chap-name {
+      font-size: 0.78rem;
       font-weight: 500;
+      width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .chapter-list.list-view .chap-name {
+      flex: 1;
+      margin-left: 8px;
     }
 
     .delete-chap {
+      position: absolute;
+      top: 5px;
+      right: 6px;
       background: none;
       border: none;
       color: var(--text-muted);
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.75rem;
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+
+    .chapter-list.list-view .delete-chap {
+      position: static;
       opacity: 0.6;
     }
 
-    .delete-chap:hover {
+    .chapter-item:hover .delete-chap {
       opacity: 1;
+    }
+
+    .delete-chap:hover {
       color: #ef4444;
     }
 
     .btn-primary {
       margin-top: 12px;
       width: 100%;
-      padding: 10px;
+      padding: 9px;
       background: var(--accent);
-      color: #fff;
+      color: #0b0f19;
       border: none;
       border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 500;
+      font-size: 0.8rem;
+      font-weight: 600;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       transition: opacity 0.2s;
     }
 
@@ -214,8 +351,8 @@
       padding: 10px;
       color: var(--text-main);
       font-family: 'Inter', sans-serif;
-      font-size: 0.85rem;
-      line-height: 1.5;
+      font-size: 0.82rem;
+      line-height: 1.55;
     }
 
     .notes-area textarea:focus {
@@ -232,9 +369,9 @@
     }
 
     .topbar {
-      height: 58px;
+      height: 54px;
       border-bottom: 1px solid var(--border);
-      padding: 0 24px;
+      padding: 0 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -244,46 +381,50 @@
     .topbar-left, .topbar-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .icon-btn {
       background: var(--bg-app);
       border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 6px 12px;
+      color: var(--text-muted);
+      padding: 6px 10px;
       border-radius: 6px;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
+      font-weight: 500;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 5px;
+      transition: all 0.15s;
     }
 
-    .icon-btn:hover {
+    .icon-btn:hover, .icon-btn.active-theme {
+      color: var(--text-main);
       border-color: var(--accent);
     }
 
     .save-status {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
+      margin-left: 6px;
     }
 
     .editor-container {
       flex: 1;
       overflow-y: auto;
-      padding: 36px 20px;
+      padding: 32px 20px;
       display: flex;
       justify-content: center;
     }
 
     .paper {
       width: 100%;
-      max-width: 760px;
+      max-width: 740px;
       background: var(--bg-editor);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 48px 56px;
+      padding: 44px 52px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
@@ -292,12 +433,12 @@
 
     .chapter-title-input {
       font-family: 'Lora', serif;
-      font-size: 1.85rem;
+      font-size: 1.75rem;
       font-weight: 600;
       border: none;
       background: transparent;
       color: var(--text-main);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       width: 100%;
     }
 
@@ -308,7 +449,7 @@
     .story-editor {
       flex: 1;
       font-family: 'Lora', serif;
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       line-height: 1.85;
       border: none;
       background: transparent;
@@ -323,14 +464,14 @@
 
     /* Footer Stats */
     .statusbar {
-      height: 40px;
+      height: 38px;
       border-top: 1px solid var(--border);
       background: var(--bg-sidebar);
-      padding: 0 24px;
+      padding: 0 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
     }
 
@@ -341,9 +482,9 @@
     }
 
     .progress-bar {
-      width: 120px;
-      height: 6px;
-      background: var(--border);
+      width: 110px;
+      height: 5px;
+      background: var(--bg-card);
       border-radius: 99px;
       overflow: hidden;
     }
@@ -362,7 +503,7 @@
         height: 100%;
       }
       .paper {
-        padding: 28px 22px;
+        padding: 26px 20px;
       }
     }
   </style>
@@ -372,23 +513,48 @@
   <!-- Sidebar -->
   <aside class="sidebar" id="sidebar">
     <div class="brand">
-      <h1>✍️ KaryaStudio</h1>
+      <div class="brand-title">
+        <svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg>
+        <span>KaryaStudio</span>
+      </div>
+      <span class="brand-badge">OS v1</span>
     </div>
 
-    <input type="text" id="novelTitle" class="novel-title-input" value="Judul Novel Baharu" placeholder="Nama Novel..." />
+    <input type="text" id="novelTitle" class="novel-title-input" value="Jejak Di Awan" placeholder="Nama Novel..." />
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('chapters', this)">Senarai Bab</button>
-      <button class="tab-btn" onclick="switchTab('notes', this)">Nota & Watak</button>
+      <button class="tab-btn active" onclick="switchTab('chapters', this)">
+        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Bab
+      </button>
+      <button class="tab-btn" onclick="switchTab('notes', this)">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Watak & Lore
+      </button>
     </div>
 
     <div id="chaptersPanel" style="display:flex; flex-direction:column; flex:1; overflow:hidden;">
+      <div class="section-header">
+        <span class="section-label">Manuskrip</span>
+        <button class="view-toggle active" id="viewToggleBtn" onclick="toggleIconView()" title="Tukar paparan ikon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span id="viewToggleLabel">Small icons</span>
+        </button>
+      </div>
+
       <div class="chapter-list" id="chapterList"></div>
-      <button class="btn-primary" onclick="addChapter()">+ Tambah Bab Baharu</button>
+
+      <button class="btn-primary" onclick="addChapter()">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Bab Baharu
+      </button>
     </div>
 
     <div id="notesPanel" class="notes-area">
-      <textarea id="characterNotes" placeholder="Catat profil watak, lokasi, atau rangka plot di sini supaya mudah dirujuk semasa menulis..."></textarea>
+      <div class="section-header">
+        <span class="section-label">Wiki & Catatan Dunia</span>
+      </div>
+      <textarea id="characterNotes" placeholder="Catat profil watak, lokasi, atau rangka plot di sini..."></textarea>
     </div>
   </aside>
 
@@ -396,15 +562,29 @@
   <main class="main">
     <header class="topbar">
       <div class="topbar-left">
-        <button class="icon-btn" onclick="toggleSidebar()">☰ Menu</button>
+        <button class="icon-btn" onclick="toggleSidebar()">
+          <svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
         <span class="save-status" id="saveStatus">Disimpan automatik</span>
       </div>
 
       <div class="topbar-right">
-        <button class="icon-btn" onclick="setTheme('light')">☀️ Cerah</button>
-        <button class="icon-btn" onclick="setTheme('sepia')">📜 Sepia</button>
-        <button class="icon-btn" onclick="setTheme('dark')">🌙 Gelap</button>
-        <button class="icon-btn" onclick="exportTxt()">⬇ Eksport .TXT</button>
+        <button class="icon-btn" id="btn-dark" onclick="setTheme('dark')">
+          <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          Dark
+        </button>
+        <button class="icon-btn" id="btn-sepia" onclick="setTheme('sepia')">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Sepia
+        </button>
+        <button class="icon-btn" id="btn-light" onclick="setTheme('light')">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+          Light
+        </button>
+        <button class="icon-btn" onclick="exportTxt()">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Eksport .TXT
+        </button>
       </div>
     </header>
 
@@ -427,17 +607,23 @@
   </main>
 
   <script>
-    const STORAGE_KEY = 'karyastudio_data_v1';
+    const STORAGE_KEY = 'karyastudio_data_v2';
     let appData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
       novelTitle: 'Jejak Di Awan',
-      theme: 'light',
-      notes: 'Watak Utama:\n- Arif (22): Seorang perantau yang gemar mencatat kisah perjalanan.\n\nLatar Tempat:\n- Stesen Kereta Api Lama',
+      theme: 'dark',
+      viewMode: 'small-icons',
+      notes: 'WATAK UTAMA\n• Arif (22) — Pengembara & pencatat sejarah kota lama.\n\nLOKASI UTAMA\n• Stesen Kereta Api Utara\n• Menara Jam Besi',
       activeChapterId: 1,
       chapters: [
         {
           id: 1,
-          title: 'Bab 1: Permulaan Langkah',
+          title: 'Bab 1: Permulaan',
           content: 'Hujan renyai mula membasahi kaki lima stesen itu ketika jam menunjukkan tepat pukul tujuh pagi...'
+        },
+        {
+          id: 2,
+          title: 'Bab 2: Bayang Kota',
+          content: ''
         }
       ]
     };
@@ -456,12 +642,32 @@
 
     function setTheme(theme) {
       appData.theme = theme;
-      document.documentElement.setAttribute('data-theme', theme === 'light' ? '' : theme);
+      document.documentElement.setAttribute('data-theme', theme);
+      document.querySelectorAll('.topbar-right .icon-btn').forEach(btn => btn.classList.remove('active-theme'));
+      const activeBtn = document.getElementById('btn-' + theme);
+      if (activeBtn) activeBtn.classList.add('active-theme');
       saveData();
     }
 
     function toggleSidebar() {
       document.getElementById('sidebar').classList.toggle('hidden');
+    }
+
+    function toggleIconView() {
+      appData.viewMode = appData.viewMode === 'small-icons' ? 'list' : 'small-icons';
+      applyViewMode();
+      saveData();
+    }
+
+    function applyViewMode() {
+      const label = document.getElementById('viewToggleLabel');
+      if (appData.viewMode === 'list') {
+        chapterListEl.classList.add('list-view');
+        label.textContent = 'List view';
+      } else {
+        chapterListEl.classList.remove('list-view');
+        label.textContent = 'Small icons';
+      }
     }
 
     function switchTab(tab, btn) {
@@ -477,7 +683,10 @@
         const div = document.createElement('div');
         div.className = 'chapter-item' + (chap.id === appData.activeChapterId ? ' active' : '');
         div.innerHTML = `
-          <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${chap.title || 'Bab Tanpa Tajuk'}</span>
+          <div class="chap-icon-box">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <span class="chap-name">${chap.title || 'Bab Tanpa Tajuk'}</span>
           ${appData.chapters.length > 1 ? `<button class="delete-chap" onclick="deleteChapter(event, ${chap.id})">✕</button>` : ''}
         `;
         div.onclick = () => selectChapter(chap.id);
@@ -501,7 +710,7 @@
       const nextNum = appData.chapters.length + 1;
       const newChap = {
         id: Date.now(),
-        title: `Bab ${nextNum}: Tajuk Baharu`,
+        title: `Bab ${nextNum}`,
         content: ''
       };
       appData.chapters.push(newChap);
@@ -578,7 +787,8 @@
     // Init
     novelTitleEl.value = appData.novelTitle;
     characterNotesEl.value = appData.notes;
-    setTheme(appData.theme);
+    setTheme(appData.theme || 'dark');
+    applyViewMode();
     selectChapter(appData.activeChapterId);
   </script>
 </body>
