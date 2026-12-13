@@ -205,6 +205,7 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 7px;
       transition: opacity 0.2s, transform 0.1s;
     }
@@ -224,6 +225,7 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       transition: all 0.15s;
     }
@@ -239,12 +241,16 @@
       padding: 28px;
     }
 
-    /* Novel Layout + Side Summary */
+    /* Novel Layout: Left Quick Details + Right Novel Grid */
     .novel-layout {
       display: grid;
-      grid-template-columns: 1fr 300px;
+      grid-template-columns: 310px 1fr;
       gap: 24px;
       align-items: start;
+    }
+
+    .novel-layout.no-selection {
+      grid-template-columns: 1fr;
     }
 
     .novel-grid {
@@ -272,6 +278,12 @@
       background: var(--bg-card-hover);
       border-color: var(--accent-light);
       transform: translateY(-2px);
+    }
+
+    .novel-card.selected {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-light);
+      box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.25);
     }
 
     .novel-icon-wrap {
@@ -313,6 +325,7 @@
       background: var(--accent-soft);
       color: var(--accent-light);
       border: 1px solid rgba(168, 85, 247, 0.3);
+      display: inline-block;
     }
 
     .delete-btn-mini {
@@ -336,21 +349,70 @@
       color: var(--danger);
     }
 
-    /* Novel Meta Panel */
+    /* Left Novel Quick Details Card */
     .novel-meta-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
+      border-radius: 14px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
+      box-shadow: var(--shadow);
     }
 
-    .novel-meta-card h3 {
-      font-size: 1.12rem;
+    .meta-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
     }
 
+    .meta-card-header h3 {
+      font-size: 1.15rem;
+      color: var(--accent-light);
+    }
+
+    .meta-novel-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    .detail-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .detail-label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .detail-value {
+      font-size: 1rem;
+      color: var(--text-main);
+      line-height: 1.55;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+
+    .quick-action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    /* Form Controls */
     .field-group {
       display: flex;
       flex-direction: column;
@@ -368,9 +430,9 @@
       background: var(--bg-app);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 8px 10px;
+      padding: 9px 11px;
       color: var(--text-main);
-      font-size: 0.95rem;
+      font-size: 0.98rem;
     }
 
     .field-group input:focus,
@@ -380,12 +442,77 @@
       border-color: var(--accent-light);
     }
 
-    /* Chapter List View */
+    /* Read Mode View */
+    .reader-container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--bg-editor);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 44px 52px;
+      box-shadow: var(--shadow);
+    }
+
+    .reader-book-header {
+      text-align: center;
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .reader-book-header h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .reader-book-header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 580px;
+      margin: 8px auto 0;
+      line-height: 1.6;
+    }
+
+    .reader-chapter {
+      margin-bottom: 36px;
+    }
+
+    .reader-chapter h2 {
+      font-size: 1.45rem;
+      color: var(--accent-light);
+      margin-bottom: 14px;
+    }
+
+    .reader-chapter-body {
+      font-size: 1.18rem;
+      line-height: 1.9;
+      white-space: pre-line;
+      color: var(--text-main);
+    }
+
+    /* Edit Novel & Chapters View */
+    .edit-novel-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      align-items: start;
+      max-width: 1120px;
+    }
+
+    .edit-meta-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
     .chapter-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-width: 860px;
     }
 
     .chapter-row {
@@ -449,7 +576,7 @@
       flex-shrink: 0;
     }
 
-    /* Editor View */
+    /* Chapter Text Editor View */
     .editor-wrapper {
       max-width: 780px;
       margin: 0 auto;
@@ -514,7 +641,6 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 16px;
-      margin-top: 16px;
     }
 
     .lore-card {
@@ -670,7 +796,7 @@
       .sidebar, .topbar, .topbar-actions, .btn-primary, .btn-secondary, .delete-btn-mini {
         display: none !important;
       }
-      body, .main, .content-area, .editor-wrapper {
+      body, .main, .content-area, .editor-wrapper, .reader-container {
         background: #fff !important;
         color: #000 !important;
         height: auto !important;
@@ -681,8 +807,9 @@
       }
     }
 
-    @media (max-width: 900px) {
-      .novel-layout {
+    @media (max-width: 920px) {
+      .novel-layout,
+      .edit-novel-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -712,7 +839,7 @@
       .cloud-pill {
         display: none;
       }
-      .editor-wrapper {
+      .editor-wrapper, .reader-container {
         padding: 22px 18px;
       }
     }
@@ -720,7 +847,7 @@
 </head>
 <body>
 
-  <!-- Sidebar: Novel, Characters & Lore, Map, Setting -->
+  <!-- Sidebar: Novel, Characters, Map, Setting -->
   <aside class="sidebar">
     <div class="brand">
       <div class="brand-icon">
@@ -820,7 +947,6 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // Ganti nilai di bawah dengan konfigurasi projek Firebase anda jika mahu aktifkan Firestore cloud sync
     const firebaseConfig = {
       apiKey: "",
       authDomain: "",
@@ -868,7 +994,7 @@
   </script>
 
   <script>
-    const STORAGE_KEY = 'novelart_purple_full_v1';
+    const STORAGE_KEY = 'novelart_purple_full_v2';
 
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
       novels: [
@@ -906,7 +1032,8 @@
       mapPins: []
     };
 
-    let currentView = 'novel-list'; // 'novel-list' | 'chapter-list' | 'chapter-editor' | 'lore' | 'map' | 'setting'
+    // Views: 'novel-list' | 'novel-read' | 'novel-edit' | 'chapter-editor' | 'lore' | 'map' | 'setting'
+    let currentView = 'novel-list';
     let selectedNovelId = null;
     let selectedChapterId = null;
 
@@ -941,7 +1068,6 @@
     function switchMainSection(section) {
       setActiveSidebar(section);
       if (section === 'novel') {
-        selectedNovelId = null;
         selectedChapterId = null;
         currentView = 'novel-list';
       } else {
@@ -957,7 +1083,7 @@
 
       topbarActions.innerHTML = '';
 
-      // 1. NOVEL COLLECTION + NOVEL META PANEL
+      // 1. NOVEL COLLECTION (LEFT: NOVEL QUICK DETAILS + READ/EDIT BUTTONS | RIGHT: NOVEL ICONS)
       if (currentView === 'novel-list') {
         setActiveSidebar('novel');
         topbarTitle.innerHTML = `<span>Novel Collection</span>`;
@@ -968,8 +1094,48 @@
           </button>
         `;
 
-        const activeNovel = state.novels.find(n => n.id === selectedNovelId) || state.novels[0] || null;
-        if (activeNovel) selectedNovelId = activeNovel.id;
+        const activeNovel = state.novels.find(n => n.id === selectedNovelId) || null;
+
+        let leftDetailsHtml = '';
+        if (activeNovel) {
+          leftDetailsHtml = `
+            <aside class="novel-meta-card">
+              <div class="meta-card-header">
+                <div>
+                  <h3>Novel Quick Details</h3>
+                  <div class="meta-novel-title">${activeNovel.title}</div>
+                </div>
+                <button class="btn-secondary" style="padding:3px 8px; font-size:0.8rem;" onclick="clearSelectedNovel()" title="Close details">✕</button>
+              </div>
+
+              <div class="detail-block">
+                <span class="detail-label">Genre</span>
+                <div class="detail-value">${activeNovel.genre || 'Not specified'}</div>
+              </div>
+
+              <div class="detail-block">
+                <span class="detail-label">Status</span>
+                <div><span class="status-badge">${activeNovel.status || 'Drafting'}</span></div>
+              </div>
+
+              <div class="detail-block">
+                <span class="detail-label">Synopsis</span>
+                <div class="detail-value">${activeNovel.synopsis || 'No synopsis added yet.'}</div>
+              </div>
+
+              <div class="quick-action-row">
+                <button class="btn-secondary" onclick="openReadNovel(${activeNovel.id})">
+                  <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                  Read
+                </button>
+                <button class="btn-primary" onclick="openEditNovel(${activeNovel.id})">
+                  <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                  Edit
+                </button>
+              </div>
+            </aside>
+          `;
+        }
 
         let gridHtml = `<div class="novel-grid">`;
         if (state.novels.length === 0) {
@@ -977,8 +1143,9 @@
         } else {
           state.novels.forEach(novel => {
             const totalWords = novel.chapters.reduce((sum, c) => sum + countWords(c.content), 0);
+            const isSelected = activeNovel && activeNovel.id === novel.id;
             gridHtml += `
-              <div class="novel-card" onclick="openNovel(${novel.id})">
+              <div class="novel-card ${isSelected ? 'selected' : ''}" onclick="selectNovel(${novel.id})">
                 <button class="delete-btn-mini" onclick="deleteNovel(event, ${novel.id})" title="Delete novel">✕</button>
                 <div class="novel-icon-wrap">
                   <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -992,96 +1159,140 @@
         }
         gridHtml += `</div>`;
 
-        let metaHtml = '';
-        if (activeNovel) {
-          metaHtml = `
-            <aside class="novel-meta-card">
-              <h3>Quick Novel Details</h3>
-              <div class="field-group">
-                <label>Genre</label>
-                <input type="text" value="${activeNovel.genre || ''}" onchange="updateNovelMeta(${activeNovel.id}, 'genre', this.value)" placeholder="Genre..." />
-              </div>
-              <div class="field-group">
-                <label>Status</label>
-                <select onchange="updateNovelMeta(${activeNovel.id}, 'status', this.value)">
-                  <option value="Drafting" ${activeNovel.status === 'Drafting' ? 'selected' : ''}>Drafting</option>
-                  <option value="Editing" ${activeNovel.status === 'Editing' ? 'selected' : ''}>Editing</option>
-                  <option value="Completed" ${activeNovel.status === 'Completed' ? 'selected' : ''}>Completed</option>
-                </select>
-              </div>
-              <div class="field-group">
-                <label>Synopsis</label>
-                <textarea rows="4" onchange="updateNovelMeta(${activeNovel.id}, 'synopsis', this.value)" placeholder="Plot summary...">${activeNovel.synopsis || ''}</textarea>
-              </div>
-              <button class="btn-secondary" onclick="exportNovelTxt(${activeNovel.id})">⬇ Export Full Novel (.TXT)</button>
-            </aside>
-          `;
-        }
-
-        contentArea.innerHTML = `<div class="novel-layout">${gridHtml}${metaHtml}</div>`;
+        contentArea.innerHTML = `<div class="novel-layout ${activeNovel ? '' : 'no-selection'}">${leftDetailsHtml}${gridHtml}</div>`;
       }
 
-      // 2. CHAPTER LIST VIEW
-      else if (currentView === 'chapter-list') {
+      // 2. READ NOVEL VIEW (DISTRACTION-FREE READER)
+      else if (currentView === 'novel-read') {
         const novel = state.novels.find(n => n.id === selectedNovelId);
         if (!novel) return switchMainSection('novel');
 
         topbarTitle.innerHTML = `
           <button class="btn-secondary" onclick="switchMainSection('novel')">← Back</button>
+          <span class="muted">Reading /</span>
           <span>${novel.title}</span>
         `;
 
         topbarActions.innerHTML = `
-          <button class="btn-secondary" onclick="exportNovelTxt(${novel.id})">⬇ Export .TXT</button>
           <button class="btn-secondary" onclick="window.print()">🖨 Print / PDF</button>
+          <button class="btn-primary" onclick="openEditNovel(${novel.id})">Edit Novel</button>
+        `;
+
+        const chaptersHtml = novel.chapters.length === 0
+          ? `<p style="color:var(--text-muted); text-align:center;">This novel has no chapters yet.</p>`
+          : novel.chapters.map(c => `
+              <article class="reader-chapter">
+                <h2>${c.title}</h2>
+                <div class="reader-chapter-body">${c.content ? c.content : '<em style="color:var(--text-muted);">(Empty chapter)</em>'}</div>
+              </article>
+            `).join('');
+
+        contentArea.innerHTML = `
+          <div class="reader-container">
+            <div class="reader-book-header">
+              <h1>${novel.title}</h1>
+              <span class="status-badge">${novel.genre || 'Novel'} · ${novel.status || 'Drafting'}</span>
+              ${novel.synopsis ? `<p>${novel.synopsis}</p>` : ''}
+            </div>
+            ${chaptersHtml}
+          </div>
+        `;
+      }
+
+      // 3. EDIT NOVEL VIEW (EDIT GENRE, STATUS, SYNOPSIS + CHAPTERS)
+      else if (currentView === 'novel-edit') {
+        const novel = state.novels.find(n => n.id === selectedNovelId);
+        if (!novel) return switchMainSection('novel');
+
+        topbarTitle.innerHTML = `
+          <button class="btn-secondary" onclick="switchMainSection('novel')">← Back</button>
+          <span class="muted">Editing /</span>
+          <span>${novel.title}</span>
+        `;
+
+        topbarActions.innerHTML = `
+          <button class="btn-secondary" onclick="openReadNovel(${novel.id})">📖 Read</button>
+          <button class="btn-secondary" onclick="exportNovelTxt(${novel.id})">⬇ Export .TXT</button>
           <button class="btn-primary" onclick="addChapter()">
             <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             Add Chapter
           </button>
         `;
 
+        let chaptersListHtml = '';
         if (novel.chapters.length === 0) {
-          contentArea.innerHTML = `<p style="color:var(--text-muted);">No chapters yet. Click <strong>Add Chapter</strong> above.</p>`;
-          return;
-        }
-
-        let html = `<div class="chapter-list">`;
-        novel.chapters.forEach((chap, idx) => {
-          const words = countWords(chap.content);
-          html += `
-            <div class="chapter-row">
-              <div class="chapter-info">
-                <div class="chapter-badge">${idx + 1}</div>
-                <div>
-                  <div class="chapter-title-text">${chap.title}</div>
-                  <div class="chapter-sub">
-                    <span>${words.toLocaleString()} words</span>
-                    <span class="status-badge">${chap.status || 'Draft'}</span>
+          chaptersListHtml = `<p style="color:var(--text-muted);">No chapters yet. Click <strong>Add Chapter</strong> above.</p>`;
+        } else {
+          chaptersListHtml = `<div class="chapter-list">`;
+          novel.chapters.forEach((chap, idx) => {
+            const words = countWords(chap.content);
+            chaptersListHtml += `
+              <div class="chapter-row">
+                <div class="chapter-info">
+                  <div class="chapter-badge">${idx + 1}</div>
+                  <div>
+                    <div class="chapter-title-text">${chap.title}</div>
+                    <div class="chapter-sub">
+                      <span>${words.toLocaleString()} words</span>
+                      <span class="status-badge">${chap.status || 'Draft'}</span>
+                    </div>
                   </div>
                 </div>
+                <div class="chapter-actions">
+                  <button class="btn-primary" onclick="openEditor(${chap.id})">
+                    <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    Edit Story
+                  </button>
+                  <button class="btn-secondary" onclick="deleteChapter(${chap.id})" title="Delete chapter">✕</button>
+                </div>
               </div>
-              <div class="chapter-actions">
-                <button class="btn-primary" onclick="openEditor(${chap.id})">
-                  <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                  Edit Text
-                </button>
-                <button class="btn-secondary" onclick="deleteChapter(${chap.id})" title="Delete chapter">✕</button>
+            `;
+          });
+          chaptersListHtml += `</div>`;
+        }
+
+        contentArea.innerHTML = `
+          <div class="edit-novel-grid">
+            <aside class="edit-meta-box">
+              <h3>Novel Details</h3>
+              <div class="field-group">
+                <label>Novel Title</label>
+                <input type="text" value="${novel.title}" oninput="updateNovelMeta(${novel.id}, 'title', this.value)" />
               </div>
+              <div class="field-group">
+                <label>Genre</label>
+                <input type="text" value="${novel.genre || ''}" oninput="updateNovelMeta(${novel.id}, 'genre', this.value)" placeholder="e.g. Dark Fantasy" />
+              </div>
+              <div class="field-group">
+                <label>Status</label>
+                <select onchange="updateNovelMeta(${novel.id}, 'status', this.value)">
+                  <option value="Drafting" ${novel.status === 'Drafting' ? 'selected' : ''}>Drafting</option>
+                  <option value="Editing" ${novel.status === 'Editing' ? 'selected' : ''}>Editing</option>
+                  <option value="Completed" ${novel.status === 'Completed' ? 'selected' : ''}>Completed</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label>Synopsis</label>
+                <textarea rows="5" oninput="updateNovelMeta(${novel.id}, 'synopsis', this.value)" placeholder="Write synopsis...">${novel.synopsis || ''}</textarea>
+              </div>
+            </aside>
+
+            <div>
+              <h3 style="margin-bottom:12px; font-size:1.15rem;">Chapters (${novel.chapters.length})</h3>
+              ${chaptersListHtml}
             </div>
-          `;
-        });
-        html += `</div>`;
-        contentArea.innerHTML = html;
+          </div>
+        `;
       }
 
-      // 3. CHAPTER EDITOR VIEW
+      // 4. CHAPTER STORY EDITOR VIEW
       else if (currentView === 'chapter-editor') {
         const novel = state.novels.find(n => n.id === selectedNovelId);
         const chapter = novel?.chapters.find(c => c.id === selectedChapterId);
         if (!novel || !chapter) return switchMainSection('novel');
 
         topbarTitle.innerHTML = `
-          <button class="btn-secondary" onclick="backToChapters()">← Chapters</button>
+          <button class="btn-secondary" onclick="openEditNovel(${novel.id})">← Back to Novel</button>
           <span class="muted">${novel.title} /</span>
           <span>${chapter.title}</span>
         `;
@@ -1131,7 +1342,7 @@
         });
       }
 
-      // 4. CHARACTERS & LORE WIKI
+      // 5. CHARACTERS & LORE WIKI
       else if (currentView === 'lore') {
         setActiveSidebar('lore');
         topbarTitle.innerHTML = `<span>Characters & Lore</span>`;
@@ -1165,7 +1376,7 @@
         contentArea.innerHTML = cards;
       }
 
-      // 5. INTERACTIVE MAP WITH PINS
+      // 6. INTERACTIVE MAP WITH PINS
       else if (currentView === 'map') {
         setActiveSidebar('map');
         topbarTitle.innerHTML = `<span>World Map</span>`;
@@ -1208,7 +1419,7 @@
         `;
       }
 
-      // 6. SETTINGS
+      // 7. SETTINGS
       else if (currentView === 'setting') {
         setActiveSidebar('setting');
         topbarTitle.innerHTML = `<span>Settings</span>`;
@@ -1225,7 +1436,29 @@
       }
     }
 
-    // Novel CRUD & Meta
+    // Novel Selection & Actions
+    function selectNovel(novelId) {
+      selectedNovelId = novelId;
+      render();
+    }
+
+    function clearSelectedNovel() {
+      selectedNovelId = null;
+      render();
+    }
+
+    function openReadNovel(novelId) {
+      selectedNovelId = novelId;
+      currentView = 'novel-read';
+      render();
+    }
+
+    function openEditNovel(novelId) {
+      selectedNovelId = novelId;
+      currentView = 'novel-edit';
+      render();
+    }
+
     function openCreateNovelModal() {
       document.getElementById('newNovelTitleInput').value = '';
       document.getElementById('newNovelGenreInput').value = '';
@@ -1264,7 +1497,6 @@
       if (!novel) return;
       novel[field] = value;
       saveState();
-      render();
     }
 
     function deleteNovel(e, novelId) {
@@ -1276,19 +1508,7 @@
       render();
     }
 
-    function openNovel(novelId) {
-      selectedNovelId = novelId;
-      currentView = 'chapter-list';
-      render();
-    }
-
     // Chapters
-    function backToChapters() {
-      selectedChapterId = null;
-      currentView = 'chapter-list';
-      render();
-    }
-
     function addChapter() {
       const novel = state.novels.find(n => n.id === selectedNovelId);
       if (!novel) return;
