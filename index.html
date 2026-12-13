@@ -331,6 +331,7 @@
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       padding: 24px;
+      padding-bottom: calc(28px + env(safe-area-inset-bottom));
     }
 
     /* Novel Layout: Left Novel Grid + Right Novel Quick Details */
@@ -533,6 +534,12 @@
       border-color: var(--accent-light);
     }
 
+    .save-feedback {
+      font-size: 0.88rem;
+      color: var(--success);
+      min-height: 18px;
+    }
+
     /* Read Mode View */
     .reader-container {
       max-width: 760px;
@@ -715,7 +722,7 @@
       color: var(--text-main);
       resize: none;
       width: 100%;
-      min-height: 320px;
+      min-height: 300px;
     }
 
     .editor-textarea:focus {
@@ -724,10 +731,13 @@
 
     .editor-footer {
       margin-top: 16px;
-      padding-top: 12px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
       display: flex;
+      align-items: center;
       justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
       font-size: 0.9rem;
       color: var(--text-muted);
     }
@@ -922,69 +932,64 @@
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
-        padding: 8px 12px;
+        padding: calc(10px + env(safe-area-inset-top)) 10px 8px 10px;
         border-right: none;
         border-bottom: 1px solid var(--border);
-        gap: 6px;
+        gap: 4px;
       }
 
       .brand-row {
         width: auto;
         flex-direction: row !important;
-        gap: 6px !important;
+        gap: 4px !important;
       }
 
-      .brand {
-        font-size: 1.05rem;
-        gap: 6px;
+      .brand-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
       }
 
       .brand-text,
-      .minimize-btn {
+      .minimize-btn,
+      .cloud-pill {
         display: none !important;
       }
 
       .nav-menu {
         flex-direction: row;
-        gap: 4px;
+        gap: 2px;
         width: auto;
         flex: 1;
-        justify-content: center;
+        justify-content: flex-end;
       }
 
       .nav-item,
       .sidebar.minimized .nav-item {
-        flex-direction: column;
+        flex-direction: row;
         justify-content: center;
         align-items: center;
-        gap: 2px;
+        gap: 5px;
         padding: 6px 8px;
-        font-size: 0.72rem;
+        font-size: 0.85rem;
         width: auto;
         border-radius: 8px;
       }
 
+      .nav-item svg {
+        width: 15px;
+        height: 15px;
+      }
+
       .nav-label,
       .sidebar.minimized .nav-label {
-        display: block !important;
-        line-height: 1.1;
-      }
-
-      .cloud-pill {
-        width: auto;
-        margin-top: 0;
-        padding: 6px 9px;
-        font-size: 0.75rem;
-      }
-
-      .cloud-label,
-      .sidebar.minimized .cloud-label {
         display: inline !important;
+        line-height: 1.1;
       }
 
       .topbar {
         padding: 10px 14px;
-        min-height: 56px;
+        min-height: 54px;
       }
 
       .breadcrumb {
@@ -993,6 +998,7 @@
 
       .content-area {
         padding: 14px;
+        padding-bottom: calc(28px + env(safe-area-inset-bottom));
       }
 
       .novel-grid {
@@ -1179,7 +1185,7 @@
       });
     }
 
-    const STORAGE_KEY = 'novelart_blue_pwa_v1';
+    const STORAGE_KEY = 'novelart_blue_pwa_v2';
 
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
       sidebarMinimized: false,
@@ -1453,15 +1459,15 @@
               <h3>Novel Details</h3>
               <div class="field-group">
                 <label>Novel Title</label>
-                <input type="text" value="${novel.title}" oninput="updateNovelMeta(${novel.id}, 'title', this.value)" />
+                <input type="text" id="editNovelTitle" value="${novel.title}" />
               </div>
               <div class="field-group">
                 <label>Genre</label>
-                <input type="text" value="${novel.genre || ''}" oninput="updateNovelMeta(${novel.id}, 'genre', this.value)" placeholder="e.g. Dark Fantasy" />
+                <input type="text" id="editNovelGenre" value="${novel.genre || ''}" placeholder="e.g. Dark Fantasy" />
               </div>
               <div class="field-group">
                 <label>Status</label>
-                <select onchange="updateNovelMeta(${novel.id}, 'status', this.value)">
+                <select id="editNovelStatus">
                   <option value="Drafting" ${novel.status === 'Drafting' ? 'selected' : ''}>Drafting</option>
                   <option value="Editing" ${novel.status === 'Editing' ? 'selected' : ''}>Editing</option>
                   <option value="Completed" ${novel.status === 'Completed' ? 'selected' : ''}>Completed</option>
@@ -1469,8 +1475,10 @@
               </div>
               <div class="field-group">
                 <label>Synopsis</label>
-                <textarea rows="5" oninput="updateNovelMeta(${novel.id}, 'synopsis', this.value)" placeholder="Write synopsis...">${novel.synopsis || ''}</textarea>
+                <textarea id="editNovelSynopsis" rows="5" placeholder="Write synopsis...">${novel.synopsis || ''}</textarea>
               </div>
+              <div class="save-feedback" id="novelSaveFeedback"></div>
+              <button class="btn-primary" onclick="saveNovelDetails(${novel.id})">Save</button>
             </aside>
 
             <div>
@@ -1509,7 +1517,10 @@
             <textarea id="editChapBody" class="editor-textarea" placeholder="Write your story here...">${chapter.content}</textarea>
             <div class="editor-footer">
               <span id="wordCountLabel">${initialWords.toLocaleString()} words</span>
-              <span>Saved automatically</span>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span id="bottomSaveFeedback" style="color:var(--success);"></span>
+                <button class="btn-primary" onclick="saveCurrentChapter()">Save</button>
+              </div>
             </div>
           </div>
         `;
@@ -1648,6 +1659,41 @@
       render();
     }
 
+    function saveNovelDetails(novelId) {
+      const novel = state.novels.find(n => n.id === novelId);
+      if (!novel) return;
+      const titleInput = document.getElementById('editNovelTitle');
+      const genreInput = document.getElementById('editNovelGenre');
+      const statusSelect = document.getElementById('editNovelStatus');
+      const synopsisInput = document.getElementById('editNovelSynopsis');
+
+      const newTitle = titleInput.value.trim();
+      if (newTitle) novel.title = newTitle;
+      novel.genre = genreInput.value.trim();
+      novel.status = statusSelect.value;
+      novel.synopsis = synopsisInput.value.trim();
+
+      saveState();
+      const fb = document.getElementById('novelSaveFeedback');
+      if (fb) fb.textContent = 'Saved!';
+    }
+
+    function saveCurrentChapter() {
+      const novel = state.novels.find(n => n.id === selectedNovelId);
+      const chapter = novel?.chapters.find(c => c.id === selectedChapterId);
+      if (!novel || !chapter) return;
+
+      chapter.title = document.getElementById('editChapTitle').value.trim() || chapter.title;
+      chapter.status = document.getElementById('editChapStatus').value;
+      chapter.content = document.getElementById('editChapBody').value;
+      saveState();
+
+      const fb = document.getElementById('bottomSaveFeedback');
+      if (fb) fb.textContent = 'Saved!';
+      const ind = document.getElementById('saveIndicator');
+      if (ind) ind.textContent = 'Saved';
+    }
+
     function openCreateNovelModal() {
       document.getElementById('newNovelTitleInput').value = '';
       document.getElementById('newNovelGenreInput').value = '';
@@ -1679,13 +1725,6 @@
       saveState();
       closeCreateNovelModal();
       render();
-    }
-
-    function updateNovelMeta(novelId, field, value) {
-      const novel = state.novels.find(n => n.id === novelId);
-      if (!novel) return;
-      novel[field] = value;
-      saveState();
     }
 
     function deleteNovel(e, novelId) {
