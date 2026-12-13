@@ -3,26 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NovelArt — Dark Purple Novel OS</title>
+  <title>NovelArt — Midnight Blue Novel OS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-app: #0c0914;
-      --bg-sidebar: #130e20;
-      --bg-card: #1b142d;
-      --bg-card-hover: #251b3d;
-      --bg-editor: #110c1d;
-      --text-main: #f3effb;
-      --text-muted: #9d92b8;
-      --border: #2a2042;
-      --accent: #9333ea;
-      --accent-light: #a855f7;
-      --accent-soft: rgba(168, 85, 247, 0.16);
+      --bg-app: #070d19;
+      --bg-sidebar: #0c1526;
+      --bg-card: #122038;
+      --bg-card-hover: #192c4d;
+      --bg-editor: #0a1220;
+      --text-main: #edf3fc;
+      --text-muted: #8fa4c4;
+      --border: #1e3354;
+      --accent: #2563eb;
+      --accent-light: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
       --danger: #ef4444;
       --success: #22c55e;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      --shadow: 0 10px 30px rgba(2, 6, 16, 0.65);
       --font-novelist: 'EB Garamond', 'Lora', 'Times New Roman', Times, serif;
     }
 
@@ -110,7 +110,7 @@
       width: 34px;
       height: 34px;
       border-radius: 9px;
-      background: linear-gradient(135deg, #7e22ce, #a855f7);
+      background: linear-gradient(135deg, #1d4ed8, #38bdf8);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -178,7 +178,7 @@
 
     .nav-item.active {
       background: var(--accent-soft);
-      border-color: rgba(168, 85, 247, 0.35);
+      border-color: rgba(56, 189, 248, 0.35);
       color: var(--accent-light);
       font-weight: 600;
     }
@@ -189,8 +189,8 @@
       border-radius: 9px;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      font-size: 0.85rem;
-      color: var(--text-muted);
+      font-size: 0.88rem;
+      color: var(--text-main);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -260,7 +260,7 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #7e22ce, #9333ea);
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
       color: #fff;
       border: none;
       padding: 8px 15px;
@@ -348,7 +348,7 @@
     .novel-card.selected {
       background: var(--bg-card-hover);
       border-color: var(--accent-light);
-      box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.25);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
     }
 
     .novel-icon-wrap {
@@ -356,7 +356,7 @@
       height: 66px;
       border-radius: 16px;
       background: var(--accent-soft);
-      border: 1px solid rgba(168, 85, 247, 0.28);
+      border: 1px solid rgba(56, 189, 248, 0.3);
       color: var(--accent-light);
       display: flex;
       align-items: center;
@@ -389,7 +389,7 @@
       border-radius: 99px;
       background: var(--accent-soft);
       color: var(--accent-light);
-      border: 1px solid rgba(168, 85, 247, 0.3);
+      border: 1px solid rgba(56, 189, 248, 0.35);
       display: inline-block;
     }
 
@@ -823,7 +823,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 3, 10, 0.78);
+      background: rgba(4, 8, 18, 0.82);
       display: none;
       align-items: center;
       justify-content: center;
@@ -949,9 +949,9 @@
       </button>
     </nav>
 
-    <div class="cloud-pill" id="storageStatusPill">
+    <div class="cloud-pill" id="storageStatusPill" title="Ibnu Hazahanie">
       <span class="dot" id="storageDot"></span>
-      <span class="cloud-label" id="storageLabel">Local Storage</span>
+      <span class="cloud-label" id="storageLabel">Ibnu Hazahanie</span>
     </div>
   </aside>
 
@@ -994,7 +994,7 @@
       <h3>Add Character / Lore Entry</h3>
       <div class="field-group">
         <label>Name / Title</label>
-        <input type="text" id="loreNameInput" placeholder="e.g. Kaelen or The Violet Spire..." />
+        <input type="text" id="loreNameInput" placeholder="e.g. Kaelen or The Sapphire Spire..." />
       </div>
       <div class="field-group">
         <label>Type & Role</label>
@@ -1053,17 +1053,17 @@
         });
 
         dotEl.classList.add("cloud-active");
-        labelEl.textContent = "Firestore Sync";
+        labelEl.textContent = "Ibnu Hazahanie";
       } catch (e) {
-        labelEl.textContent = "Local Storage";
+        labelEl.textContent = "Ibnu Hazahanie";
       }
     } else {
-      labelEl.textContent = "Local Storage";
+      labelEl.textContent = "Ibnu Hazahanie";
     }
   </script>
 
   <script>
-    const STORAGE_KEY = 'novelart_purple_full_v3';
+    const STORAGE_KEY = 'novelart_blue_full_v1';
 
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
       sidebarMinimized: false,
@@ -1079,7 +1079,7 @@
               id: 1,
               title: 'Chapter 1: The Twilight Gate',
               status: 'Draft',
-              content: 'The sky above Old Aethelgard turned a deep violet just as the iron bell struck midnight...'
+              content: 'The sky above Old Aethelgard turned deep midnight blue just as the iron bell struck midnight...'
             },
             {
               id: 2,
@@ -1095,7 +1095,7 @@
           id: 201,
           name: 'Aethelgard',
           role: 'City / Setting',
-          notes: 'Shrouded in perpetual dusk; governed by the Obsidian Council.'
+          notes: 'Shrouded in perpetual midnight tide; governed by the Sapphire Council.'
         }
       ],
       mapImage: '',
