@@ -21,6 +21,7 @@
       --accent-light: #a855f7;
       --accent-soft: rgba(168, 85, 247, 0.16);
       --danger: #ef4444;
+      --success: #22c55e;
       --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
       --font-novelist: 'EB Garamond', 'Lora', 'Times New Roman', Times, serif;
     }
@@ -41,7 +42,7 @@
       font-size: 16px;
     }
 
-    button, input, textarea {
+    button, input, textarea, select {
       font-family: var(--font-novelist);
     }
 
@@ -64,7 +65,8 @@
       display: flex;
       flex-direction: column;
       padding: 20px 14px;
-      gap: 24px;
+      gap: 20px;
+      flex-shrink: 0;
     }
 
     .brand {
@@ -123,6 +125,32 @@
       font-weight: 600;
     }
 
+    .cloud-pill {
+      margin-top: auto;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-light);
+      flex-shrink: 0;
+    }
+
+    .dot.cloud-active {
+      background: var(--success);
+    }
+
     /* Main Content */
     .main {
       flex: 1;
@@ -139,6 +167,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       background: var(--bg-sidebar);
     }
 
@@ -146,8 +175,11 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 1.18rem;
+      font-size: 1.16rem;
       font-weight: 600;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
     }
 
     .breadcrumb span.muted {
@@ -155,13 +187,20 @@
       font-weight: 400;
     }
 
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
     .btn-primary {
       background: linear-gradient(135deg, #7e22ce, #9333ea);
       color: #fff;
       border: none;
-      padding: 9px 16px;
+      padding: 8px 15px;
       border-radius: 8px;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -200,7 +239,14 @@
       padding: 28px;
     }
 
-    /* Larger Novel Icons Grid */
+    /* Novel Layout + Side Summary */
+    .novel-layout {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 24px;
+      align-items: start;
+    }
+
     .novel-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
@@ -217,7 +263,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 12px;
+      gap: 10px;
       cursor: pointer;
       transition: all 0.18s ease;
     }
@@ -256,8 +302,17 @@
     }
 
     .novel-card-meta {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
+    }
+
+    .status-badge {
+      font-size: 0.78rem;
+      padding: 2px 9px;
+      border-radius: 99px;
+      background: var(--accent-soft);
+      color: var(--accent-light);
+      border: 1px solid rgba(168, 85, 247, 0.3);
     }
 
     .delete-btn-mini {
@@ -281,12 +336,56 @@
       color: var(--danger);
     }
 
+    /* Novel Meta Panel */
+    .novel-meta-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .novel-meta-card h3 {
+      font-size: 1.12rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-group label {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    .field-group input:focus,
+    .field-group select:focus,
+    .field-group textarea:focus {
+      outline: none;
+      border-color: var(--accent-light);
+    }
+
     /* Chapter List View */
     .chapter-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-width: 820px;
+      max-width: 860px;
     }
 
     .chapter-row {
@@ -338,6 +437,9 @@
       font-size: 0.88rem;
       color: var(--text-muted);
       margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .chapter-actions {
@@ -361,13 +463,20 @@
       min-height: 75vh;
     }
 
+    .editor-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
     .editor-title-input {
       font-size: 1.85rem;
       font-weight: 600;
       background: transparent;
       border: none;
       color: var(--text-main);
-      margin-bottom: 18px;
       width: 100%;
     }
 
@@ -400,9 +509,46 @@
       color: var(--text-muted);
     }
 
-    /* Map & Settings Panels */
+    /* Characters & Lore */
+    .lore-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .lore-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lore-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .lore-role {
+      font-size: 0.82rem;
+      color: var(--accent-light);
+    }
+
+    .lore-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+
+    /* Interactive Map & Pins */
     .panel-box {
-      max-width: 760px;
+      max-width: 900px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -410,8 +556,8 @@
     }
 
     .panel-box h3 {
-      font-size: 1.2rem;
-      margin-bottom: 8px;
+      font-size: 1.22rem;
+      margin-bottom: 6px;
     }
 
     .panel-box p {
@@ -421,11 +567,12 @@
       line-height: 1.5;
     }
 
-    .map-preview {
+    .map-canvas-box {
+      position: relative;
       margin-top: 16px;
       border: 1px dashed var(--border);
       border-radius: 10px;
-      min-height: 300px;
+      min-height: 320px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -435,17 +582,57 @@
       font-size: 1rem;
     }
 
-    .map-preview img {
-      max-width: 100%;
-      max-height: 500px;
+    .map-stage {
+      position: relative;
+      width: 100%;
+      cursor: crosshair;
+    }
+
+    .map-stage img {
+      width: 100%;
+      max-height: 540px;
+      object-fit: contain;
       display: block;
+    }
+
+    .map-pin {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      background: var(--accent);
+      color: #fff;
+      border: 2px solid #fff;
+      border-radius: 99px;
+      padding: 2px 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .pin-list {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pin-chip {
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 3, 10, 0.75);
+      background: rgba(5, 3, 10, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
@@ -462,34 +649,42 @@
       border-radius: 12px;
       padding: 22px;
       width: 90%;
-      max-width: 390px;
+      max-width: 410px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
     .modal h3 {
-      font-size: 1.18rem;
-      margin-bottom: 12px;
-    }
-
-    .modal input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg-app);
-      color: var(--text-main);
-      font-size: 1rem;
-      margin-bottom: 16px;
-    }
-
-    .modal input:focus {
-      outline: none;
-      border-color: var(--accent-light);
+      font-size: 1.2rem;
     }
 
     .modal-actions {
       display: flex;
       justify-content: flex-end;
       gap: 8px;
+      margin-top: 4px;
+    }
+
+    @media print {
+      .sidebar, .topbar, .topbar-actions, .btn-primary, .btn-secondary, .delete-btn-mini {
+        display: none !important;
+      }
+      body, .main, .content-area, .editor-wrapper {
+        background: #fff !important;
+        color: #000 !important;
+        height: auto !important;
+        overflow: visible !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .novel-layout {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 720px) {
@@ -501,12 +696,21 @@
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
-        padding: 12px 16px;
+        padding: 10px 14px;
         border-right: none;
         border-bottom: 1px solid var(--border);
+        gap: 8px;
       }
       .nav-menu {
         flex-direction: row;
+        gap: 4px;
+      }
+      .nav-item {
+        padding: 8px 10px;
+        font-size: 0.9rem;
+      }
+      .cloud-pill {
+        display: none;
       }
       .editor-wrapper {
         padding: 22px 18px;
@@ -516,7 +720,7 @@
 </head>
 <body>
 
-  <!-- Sidebar: Novel, Map, Setting -->
+  <!-- Sidebar: Novel, Characters & Lore, Map, Setting -->
   <aside class="sidebar">
     <div class="brand">
       <div class="brand-icon">
@@ -531,6 +735,11 @@
         <span>Novel</span>
       </button>
 
+      <button class="nav-item" id="nav-lore" onclick="switchMainSection('lore')">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Characters</span>
+      </button>
+
       <button class="nav-item" id="nav-map" onclick="switchMainSection('map')">
         <svg viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
         <span>Map</span>
@@ -541,13 +750,20 @@
         <span>Setting</span>
       </button>
     </nav>
+
+    <div class="cloud-pill" id="storageStatusPill">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span class="dot" id="storageDot"></span>
+        <span id="storageLabel">Local Storage</span>
+      </div>
+    </div>
   </aside>
 
   <!-- Main Workspace -->
   <main class="main">
     <header class="topbar">
       <div class="breadcrumb" id="topbarTitle">Novel Collection</div>
-      <div id="topbarActions"></div>
+      <div class="topbar-actions" id="topbarActions"></div>
     </header>
 
     <section class="content-area" id="contentArea"></section>
@@ -557,7 +773,18 @@
   <div class="modal-backdrop" id="createNovelModal">
     <div class="modal">
       <h3>Create New Novel</h3>
-      <input type="text" id="newNovelTitleInput" placeholder="Enter novel title..." />
+      <div class="field-group">
+        <label>Title</label>
+        <input type="text" id="newNovelTitleInput" placeholder="Enter novel title..." />
+      </div>
+      <div class="field-group">
+        <label>Genre</label>
+        <input type="text" id="newNovelGenreInput" placeholder="e.g. Dark Fantasy, Mystery..." />
+      </div>
+      <div class="field-group">
+        <label>Synopsis</label>
+        <textarea id="newNovelSynopsisInput" rows="3" placeholder="Short plot summary..."></textarea>
+      </div>
       <div class="modal-actions">
         <button class="btn-secondary" onclick="closeCreateNovelModal()">Cancel</button>
         <button class="btn-primary" onclick="confirmCreateNovel()">Create</button>
@@ -565,38 +792,144 @@
     </div>
   </div>
 
+  <!-- Add Character / Lore Modal -->
+  <div class="modal-backdrop" id="addLoreModal">
+    <div class="modal">
+      <h3>Add Character / Lore Entry</h3>
+      <div class="field-group">
+        <label>Name / Title</label>
+        <input type="text" id="loreNameInput" placeholder="e.g. Kaelen or The Violet Spire..." />
+      </div>
+      <div class="field-group">
+        <label>Type & Role</label>
+        <input type="text" id="loreRoleInput" placeholder="e.g. Protagonist / Kingdom / Magic System" />
+      </div>
+      <div class="field-group">
+        <label>Notes & Relationships</label>
+        <textarea id="loreNotesInput" rows="4" placeholder="Background, traits, family ties, or world rules..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeLoreModal()">Cancel</button>
+        <button class="btn-primary" onclick="confirmAddLore()">Save Entry</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (Optional Firestore Cloud Sync) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // Ganti nilai di bawah dengan konfigurasi projek Firebase anda jika mahu aktifkan Firestore cloud sync
+    const firebaseConfig = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+
+    const isFirebaseConfigured = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
+    const dotEl = document.getElementById("storageDot");
+    const labelEl = document.getElementById("storageLabel");
+
+    if (isFirebaseConfigured) {
+      try {
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const workspaceRef = doc(db, "novelart_workspaces", "default_studio");
+
+        window.syncToFirestore = async (dataObj) => {
+          try {
+            await setDoc(workspaceRef, { ...dataObj, updatedAt: Date.now() }, { merge: true });
+          } catch (err) {
+            console.warn("Firestore write fallback:", err);
+          }
+        };
+
+        onSnapshot(workspaceRef, (snap) => {
+          if (snap.exists()) {
+            const cloudData = snap.data();
+            if (cloudData.novels) {
+              window.applyCloudState(cloudData);
+            }
+          }
+        });
+
+        dotEl.classList.add("cloud-active");
+        labelEl.textContent = "Firestore Sync";
+      } catch (e) {
+        labelEl.textContent = "Local Storage";
+      }
+    } else {
+      labelEl.textContent = "Local Storage";
+    }
+  </script>
+
   <script>
-    const STORAGE_KEY = 'novelart_purple_v1';
+    const STORAGE_KEY = 'novelart_purple_full_v1';
 
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
       novels: [
         {
           id: 101,
           title: 'The Violet Shadow',
+          genre: 'Dark Fantasy',
+          status: 'Drafting',
+          synopsis: 'A lone archivist uncovers an ancient pact beneath a twilight city.',
           chapters: [
             {
               id: 1,
               title: 'Chapter 1: The Twilight Gate',
+              status: 'Draft',
               content: 'The sky above Old Aethelgard turned a deep violet just as the iron bell struck midnight...'
             },
             {
               id: 2,
               title: 'Chapter 2: Whispering Ash',
+              status: 'Draft',
               content: ''
             }
           ]
         }
       ],
-      mapImage: ''
+      loreEntries: [
+        {
+          id: 201,
+          name: 'Aethelgard',
+          role: 'City / Setting',
+          notes: 'Shrouded in perpetual dusk; governed by the Obsidian Council.'
+        }
+      ],
+      mapImage: '',
+      mapPins: []
     };
 
-    // Navigation state: 'novel-list' | 'chapter-list' | 'chapter-editor' | 'map' | 'setting'
-    let currentView = 'novel-list';
+    let currentView = 'novel-list'; // 'novel-list' | 'chapter-list' | 'chapter-editor' | 'lore' | 'map' | 'setting'
     let selectedNovelId = null;
     let selectedChapterId = null;
 
+    window.applyCloudState = function(cloudData) {
+      state = {
+        novels: cloudData.novels || state.novels,
+        loreEntries: cloudData.loreEntries || state.loreEntries,
+        mapImage: cloudData.mapImage || state.mapImage,
+        mapPins: cloudData.mapPins || state.mapPins
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (currentView !== 'chapter-editor') render();
+    };
+
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (typeof window.syncToFirestore === 'function') {
+        window.syncToFirestore(state);
+      }
+    }
+
+    function countWords(text) {
+      return text && text.trim() ? text.trim().split(/\s+/).length : 0;
     }
 
     function setActiveSidebar(section) {
@@ -611,10 +944,8 @@
         selectedNovelId = null;
         selectedChapterId = null;
         currentView = 'novel-list';
-      } else if (section === 'map') {
-        currentView = 'map';
-      } else if (section === 'setting') {
-        currentView = 'setting';
+      } else {
+        currentView = section;
       }
       render();
     }
@@ -626,7 +957,7 @@
 
       topbarActions.innerHTML = '';
 
-      // 1. NOVEL COLLECTION VIEW (LARGER ICONS + CREATE BUTTON)
+      // 1. NOVEL COLLECTION + NOVEL META PANEL
       if (currentView === 'novel-list') {
         setActiveSidebar('novel');
         topbarTitle.innerHTML = `<span>Novel Collection</span>`;
@@ -637,29 +968,60 @@
           </button>
         `;
 
+        const activeNovel = state.novels.find(n => n.id === selectedNovelId) || state.novels[0] || null;
+        if (activeNovel) selectedNovelId = activeNovel.id;
+
+        let gridHtml = `<div class="novel-grid">`;
         if (state.novels.length === 0) {
-          contentArea.innerHTML = `<p style="color:var(--text-muted); font-size:1rem;">No novels yet. Click <strong>Create Novel</strong> to start writing.</p>`;
-          return;
+          gridHtml += `<p style="color:var(--text-muted);">No novels yet. Click <strong>Create Novel</strong> to begin.</p>`;
+        } else {
+          state.novels.forEach(novel => {
+            const totalWords = novel.chapters.reduce((sum, c) => sum + countWords(c.content), 0);
+            gridHtml += `
+              <div class="novel-card" onclick="openNovel(${novel.id})">
+                <button class="delete-btn-mini" onclick="deleteNovel(event, ${novel.id})" title="Delete novel">✕</button>
+                <div class="novel-icon-wrap">
+                  <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                </div>
+                <div class="novel-card-title">${novel.title}</div>
+                <span class="status-badge">${novel.status || 'Drafting'}</span>
+                <div class="novel-card-meta">${novel.chapters.length} Ch · ${totalWords.toLocaleString()} words</div>
+              </div>
+            `;
+          });
+        }
+        gridHtml += `</div>`;
+
+        let metaHtml = '';
+        if (activeNovel) {
+          metaHtml = `
+            <aside class="novel-meta-card">
+              <h3>Quick Novel Details</h3>
+              <div class="field-group">
+                <label>Genre</label>
+                <input type="text" value="${activeNovel.genre || ''}" onchange="updateNovelMeta(${activeNovel.id}, 'genre', this.value)" placeholder="Genre..." />
+              </div>
+              <div class="field-group">
+                <label>Status</label>
+                <select onchange="updateNovelMeta(${activeNovel.id}, 'status', this.value)">
+                  <option value="Drafting" ${activeNovel.status === 'Drafting' ? 'selected' : ''}>Drafting</option>
+                  <option value="Editing" ${activeNovel.status === 'Editing' ? 'selected' : ''}>Editing</option>
+                  <option value="Completed" ${activeNovel.status === 'Completed' ? 'selected' : ''}>Completed</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label>Synopsis</label>
+                <textarea rows="4" onchange="updateNovelMeta(${activeNovel.id}, 'synopsis', this.value)" placeholder="Plot summary...">${activeNovel.synopsis || ''}</textarea>
+              </div>
+              <button class="btn-secondary" onclick="exportNovelTxt(${activeNovel.id})">⬇ Export Full Novel (.TXT)</button>
+            </aside>
+          `;
         }
 
-        let html = `<div class="novel-grid">`;
-        state.novels.forEach(novel => {
-          html += `
-            <div class="novel-card" onclick="openNovel(${novel.id})">
-              <button class="delete-btn-mini" onclick="deleteNovel(event, ${novel.id})" title="Delete novel">✕</button>
-              <div class="novel-icon-wrap">
-                <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-              </div>
-              <div class="novel-card-title">${novel.title}</div>
-              <div class="novel-card-meta">${novel.chapters.length} ${novel.chapters.length === 1 ? 'Chapter' : 'Chapters'}</div>
-            </div>
-          `;
-        });
-        html += `</div>`;
-        contentArea.innerHTML = html;
+        contentArea.innerHTML = `<div class="novel-layout">${gridHtml}${metaHtml}</div>`;
       }
 
-      // 2. CHAPTER LIST VIEW FOR SELECTED NOVEL
+      // 2. CHAPTER LIST VIEW
       else if (currentView === 'chapter-list') {
         const novel = state.novels.find(n => n.id === selectedNovelId);
         if (!novel) return switchMainSection('novel');
@@ -670,6 +1032,8 @@
         `;
 
         topbarActions.innerHTML = `
+          <button class="btn-secondary" onclick="exportNovelTxt(${novel.id})">⬇ Export .TXT</button>
+          <button class="btn-secondary" onclick="window.print()">🖨 Print / PDF</button>
           <button class="btn-primary" onclick="addChapter()">
             <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             Add Chapter
@@ -677,20 +1041,23 @@
         `;
 
         if (novel.chapters.length === 0) {
-          contentArea.innerHTML = `<p style="color:var(--text-muted); font-size:1rem;">No chapters yet. Click <strong>Add Chapter</strong> above.</p>`;
+          contentArea.innerHTML = `<p style="color:var(--text-muted);">No chapters yet. Click <strong>Add Chapter</strong> above.</p>`;
           return;
         }
 
         let html = `<div class="chapter-list">`;
         novel.chapters.forEach((chap, idx) => {
-          const words = chap.content.trim() ? chap.content.trim().split(/\s+/).length : 0;
+          const words = countWords(chap.content);
           html += `
             <div class="chapter-row">
               <div class="chapter-info">
                 <div class="chapter-badge">${idx + 1}</div>
                 <div>
                   <div class="chapter-title-text">${chap.title}</div>
-                  <div class="chapter-sub">${words.toLocaleString()} words</div>
+                  <div class="chapter-sub">
+                    <span>${words.toLocaleString()} words</span>
+                    <span class="status-badge">${chap.status || 'Draft'}</span>
+                  </div>
                 </div>
               </div>
               <div class="chapter-actions">
@@ -707,7 +1074,7 @@
         contentArea.innerHTML = html;
       }
 
-      // 3. CHAPTER TEXT EDITOR VIEW
+      // 3. CHAPTER EDITOR VIEW
       else if (currentView === 'chapter-editor') {
         const novel = state.novels.find(n => n.id === selectedNovelId);
         const chapter = novel?.chapters.find(c => c.id === selectedChapterId);
@@ -719,13 +1086,22 @@
           <span>${chapter.title}</span>
         `;
 
-        topbarActions.innerHTML = `<span id="saveIndicator" style="font-size:0.9rem; color:var(--text-muted);">Auto-save active</span>`;
+        topbarActions.innerHTML = `
+          <button class="btn-secondary" onclick="window.print()">🖨 Print / PDF</button>
+          <span id="saveIndicator" style="font-size:0.9rem; color:var(--text-muted);">Auto-save active</span>
+        `;
 
-        const initialWords = chapter.content.trim() ? chapter.content.trim().split(/\s+/).length : 0;
+        const initialWords = countWords(chapter.content);
 
         contentArea.innerHTML = `
           <div class="editor-wrapper">
-            <input type="text" id="editChapTitle" class="editor-title-input" value="${chapter.title}" placeholder="Chapter Title..." />
+            <div class="editor-top-meta">
+              <input type="text" id="editChapTitle" class="editor-title-input" value="${chapter.title}" placeholder="Chapter Title..." />
+              <select id="editChapStatus" class="btn-secondary">
+                <option value="Draft" ${chapter.status === 'Draft' ? 'selected' : ''}>Draft</option>
+                <option value="Final" ${chapter.status === 'Final' ? 'selected' : ''}>Final</option>
+              </select>
+            </div>
             <textarea id="editChapBody" class="editor-textarea" placeholder="Write your story here...">${chapter.content}</textarea>
             <div class="editor-footer">
               <span id="wordCountLabel">${initialWords.toLocaleString()} words</span>
@@ -740,42 +1116,108 @@
           document.getElementById('saveIndicator').textContent = 'Saved';
         });
 
+        document.getElementById('editChapStatus').addEventListener('change', (e) => {
+          chapter.status = e.target.value;
+          saveState();
+          document.getElementById('saveIndicator').textContent = 'Status updated';
+        });
+
         document.getElementById('editChapBody').addEventListener('input', (e) => {
           chapter.content = e.target.value;
-          const words = chapter.content.trim() ? chapter.content.trim().split(/\s+/).length : 0;
+          const words = countWords(chapter.content);
           document.getElementById('wordCountLabel').textContent = `${words.toLocaleString()} words`;
           saveState();
           document.getElementById('saveIndicator').textContent = 'Saved · ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         });
       }
 
-      // 4. MAP VIEW
+      // 4. CHARACTERS & LORE WIKI
+      else if (currentView === 'lore') {
+        setActiveSidebar('lore');
+        topbarTitle.innerHTML = `<span>Characters & Lore</span>`;
+        topbarActions.innerHTML = `
+          <button class="btn-primary" onclick="openLoreModal()">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Entry
+          </button>
+        `;
+
+        let cards = `<div class="lore-grid">`;
+        if (state.loreEntries.length === 0) {
+          cards += `<p style="color:var(--text-muted);">No characters or lore entries yet.</p>`;
+        } else {
+          state.loreEntries.forEach(item => {
+            cards += `
+              <div class="lore-card">
+                <div class="lore-card-top">
+                  <div>
+                    <div style="font-weight:600; font-size:1.08rem;">${item.name}</div>
+                    <div class="lore-role">${item.role || 'Lore Entry'}</div>
+                  </div>
+                  <button class="btn-secondary" style="padding:3px 8px; font-size:0.8rem;" onclick="deleteLore(${item.id})">✕</button>
+                </div>
+                <div class="lore-desc">${item.notes || ''}</div>
+              </div>
+            `;
+          });
+        }
+        cards += `</div>`;
+        contentArea.innerHTML = cards;
+      }
+
+      // 5. INTERACTIVE MAP WITH PINS
       else if (currentView === 'map') {
+        setActiveSidebar('map');
         topbarTitle.innerHTML = `<span>World Map</span>`;
+
+        const pinsHtml = (state.mapPins || []).map(p => `
+          <div class="map-pin" style="left:${p.x}%; top:${p.y}%;" title="${p.note || ''}" onclick="inspectPin(event, ${p.id})">
+            📍 ${p.label}
+          </div>
+        `).join('');
+
+        const pinChipsHtml = (state.mapPins || []).map(p => `
+          <div class="pin-chip">
+            <strong>${p.label}</strong>
+            <span style="color:var(--text-muted);">${p.note || 'No note'}</span>
+            <button class="delete-btn-mini" style="position:static; opacity:1;" onclick="deletePin(${p.id})">✕</button>
+          </div>
+        `).join('');
+
         contentArea.innerHTML = `
           <div class="panel-box">
-            <h3>Novel World Map</h3>
-            <p>Upload your fantasy realm map or setting reference image to keep track of locations while writing.</p>
+            <h3>Interactive Novel Map</h3>
+            <p>Upload your world map image, then click anywhere on the image to place a location pin.</p>
             <input type="file" id="mapUploadInput" accept="image/*" style="display:none" onchange="handleMapUpload(event)" />
             <button class="btn-primary" onclick="document.getElementById('mapUploadInput').click()">
               + Upload Map Image
             </button>
-            <div class="map-preview" id="mapPreview">
-              ${state.mapImage ? `<img src="${state.mapImage}" alt="World Map" />` : 'No map uploaded yet'}
+
+            <div class="map-canvas-box">
+              ${state.mapImage
+                ? `<div class="map-stage" onclick="placeMapPin(event)">
+                     <img src="${state.mapImage}" alt="World Map" />
+                     ${pinsHtml}
+                   </div>`
+                : 'No map uploaded yet'
+              }
             </div>
+
+            ${state.mapPins && state.mapPins.length > 0 ? `<div class="pin-list">${pinChipsHtml}</div>` : ''}
           </div>
         `;
       }
 
-      // 5. SETTINGS VIEW
+      // 6. SETTINGS
       else if (currentView === 'setting') {
+        setActiveSidebar('setting');
         topbarTitle.innerHTML = `<span>Settings</span>`;
         contentArea.innerHTML = `
           <div class="panel-box">
             <h3>Workspace Settings</h3>
-            <p>Manage your novel backup data or reset browser storage.</p>
+            <p>Export your full NovelArt workspace backup or reset local browser data. To enable Firestore cloud sync, paste your Firebase config inside the script tag in index.html.</p>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <button class="btn-primary" onclick="exportBackup()">⬇ Export All Data (.JSON)</button>
+              <button class="btn-primary" onclick="exportBackup()">⬇ Export Workspace (.JSON)</button>
               <button class="btn-secondary" style="color:var(--danger);" onclick="resetAllData()">Reset All Data</button>
             </div>
           </div>
@@ -783,9 +1225,11 @@
       }
     }
 
-    // Actions
+    // Novel CRUD & Meta
     function openCreateNovelModal() {
       document.getElementById('newNovelTitleInput').value = '';
+      document.getElementById('newNovelGenreInput').value = '';
+      document.getElementById('newNovelSynopsisInput').value = '';
       document.getElementById('createNovelModal').classList.add('open');
       document.getElementById('newNovelTitleInput').focus();
     }
@@ -797,15 +1241,29 @@
     function confirmCreateNovel() {
       const title = document.getElementById('newNovelTitleInput').value.trim();
       if (!title) return;
+      const genre = document.getElementById('newNovelGenreInput').value.trim();
+      const synopsis = document.getElementById('newNovelSynopsisInput').value.trim();
+
+      const newId = Date.now();
       state.novels.push({
-        id: Date.now(),
+        id: newId,
         title,
-        chapters: [
-          { id: Date.now() + 1, title: 'Chapter 1', content: '' }
-        ]
+        genre,
+        status: 'Drafting',
+        synopsis,
+        chapters: [{ id: newId + 1, title: 'Chapter 1', status: 'Draft', content: '' }]
       });
+      selectedNovelId = newId;
       saveState();
       closeCreateNovelModal();
+      render();
+    }
+
+    function updateNovelMeta(novelId, field, value) {
+      const novel = state.novels.find(n => n.id === novelId);
+      if (!novel) return;
+      novel[field] = value;
+      saveState();
       render();
     }
 
@@ -813,6 +1271,7 @@
       e.stopPropagation();
       if (!confirm('Delete this novel and all its chapters?')) return;
       state.novels = state.novels.filter(n => n.id !== novelId);
+      if (selectedNovelId === novelId) selectedNovelId = null;
       saveState();
       render();
     }
@@ -823,6 +1282,7 @@
       render();
     }
 
+    // Chapters
     function backToChapters() {
       selectedChapterId = null;
       currentView = 'chapter-list';
@@ -836,6 +1296,7 @@
       novel.chapters.push({
         id: Date.now(),
         title: `Chapter ${num}`,
+        status: 'Draft',
         content: ''
       });
       saveState();
@@ -857,38 +1318,115 @@
       render();
     }
 
+    // Lore & Characters
+    function openLoreModal() {
+      document.getElementById('loreNameInput').value = '';
+      document.getElementById('loreRoleInput').value = '';
+      document.getElementById('loreNotesInput').value = '';
+      document.getElementById('addLoreModal').classList.add('open');
+      document.getElementById('loreNameInput').focus();
+    }
+
+    function closeLoreModal() {
+      document.getElementById('addLoreModal').classList.remove('open');
+    }
+
+    function confirmAddLore() {
+      const name = document.getElementById('loreNameInput').value.trim();
+      if (!name) return;
+      state.loreEntries.push({
+        id: Date.now(),
+        name,
+        role: document.getElementById('loreRoleInput').value.trim(),
+        notes: document.getElementById('loreNotesInput').value.trim()
+      });
+      saveState();
+      closeLoreModal();
+      render();
+    }
+
+    function deleteLore(id) {
+      state.loreEntries = state.loreEntries.filter(l => l.id !== id);
+      saveState();
+      render();
+    }
+
+    // Map & Pins
     function handleMapUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function(evt) {
         state.mapImage = evt.target.result;
+        state.mapPins = [];
         saveState();
         render();
       };
       reader.readAsDataURL(file);
     }
 
+    function placeMapPin(e) {
+      if (e.target.classList.contains('map-pin')) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = (((e.clientX - rect.left) / rect.width) * 100).toFixed(1);
+      const y = (((e.clientY - rect.top) / rect.height) * 100).toFixed(1);
+      const label = prompt('Location name for this pin:');
+      if (!label || !label.trim()) return;
+      const note = prompt('Short location note (optional):') || '';
+
+      state.mapPins = state.mapPins || [];
+      state.mapPins.push({
+        id: Date.now(),
+        label: label.trim(),
+        note: note.trim(),
+        x: Number(x),
+        y: Number(y)
+      });
+      saveState();
+      render();
+    }
+
+    function inspectPin(e, pinId) {
+      e.stopPropagation();
+      const pin = (state.mapPins || []).find(p => p.id === pinId);
+      if (pin) alert(`${pin.label}\n\n${pin.note || 'No additional notes.'}`);
+    }
+
+    function deletePin(pinId) {
+      state.mapPins = (state.mapPins || []).filter(p => p.id !== pinId);
+      saveState();
+      render();
+    }
+
+    // Export & Reset
+    function exportNovelTxt(novelId) {
+      const novel = state.novels.find(n => n.id === novelId);
+      if (!novel) return;
+      let text = `${novel.title.toUpperCase()}\nGenre: ${novel.genre || '-'} | Status: ${novel.status || 'Drafting'}\n\n${novel.synopsis || ''}\n====================================\n\n`;
+      novel.chapters.forEach(c => {
+        text += `${c.title} [${c.status || 'Draft'}]\n------------------------------------\n${c.content}\n\n\n`;
+      });
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `${novel.title.replace(/\s+/g, '_')}.txt`;
+      link.click();
+    }
+
     function exportBackup() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
-      link.download = 'novelart_backup.json';
+      link.download = 'novelart_workspace_backup.json';
       link.click();
     }
 
     function resetAllData() {
-      if (!confirm('All novels and chapters will be deleted. Continue?')) return;
+      if (!confirm('Reset all local NovelArt data?')) return;
       localStorage.removeItem(STORAGE_KEY);
       location.reload();
     }
 
-    // Enter key support in modal
-    document.getElementById('newNovelTitleInput').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') confirmCreateNovel();
-    });
-
-    // Init
     render();
   </script>
 </body>
