@@ -29,7 +29,7 @@
       --danger: #ef4444;
       --success: #22c55e;
       --shadow: 0 10px 30px rgba(2, 6, 16, 0.65);
-      --font-novelist: 'EB Garamond', 'Lora', 'Times New Roman', Times, serif;
+      --font-novelist: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
     * {
@@ -49,7 +49,8 @@
       background-color: var(--bg-app);
       color: var(--text-main);
       display: flex;
-      font-size: 16px;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
     }
 
     button, input, textarea, select {
@@ -107,8 +108,8 @@
       align-items: center;
       gap: 10px;
       font-weight: 700;
-      font-size: 1.25rem;
-      letter-spacing: 0.01em;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
       color: var(--text-main);
       overflow: hidden;
       white-space: nowrap;
@@ -166,7 +167,7 @@
       background: transparent;
       border: 1px solid transparent;
       color: var(--text-muted);
-      font-size: 1.02rem;
+      font-size: 0.95rem;
       font-weight: 500;
       cursor: pointer;
       text-align: left;
@@ -202,7 +203,7 @@
       border-radius: 9px;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       color: var(--text-main);
       display: flex;
       align-items: center;
@@ -257,8 +258,9 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 1.14rem;
+      font-size: 1.05rem;
       font-weight: 600;
+      letter-spacing: -0.01em;
       min-width: 0;
       flex: 1 1 auto;
     }
@@ -267,11 +269,6 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-    }
-
-    .breadcrumb span.muted {
-      color: var(--text-muted);
-      font-weight: 400;
     }
 
     .topbar-actions {
@@ -288,7 +285,7 @@
       border: none;
       padding: 8px 14px;
       border-radius: 8px;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -309,7 +306,7 @@
       border: 1px solid var(--border);
       padding: 7px 12px;
       border-radius: 8px;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 500;
       cursor: pointer;
       display: inline-flex;
@@ -334,7 +331,7 @@
       padding-bottom: calc(28px + env(safe-area-inset-bottom));
     }
 
-    /* Novel Layout: Left Novel Grid + Right Novel Quick Details */
+    /* Novel Layout */
     .novel-layout {
       display: grid;
       grid-template-columns: 1fr 320px;
@@ -397,7 +394,7 @@
     }
 
     .novel-card-title {
-      font-size: 1.08rem;
+      font-size: 1rem;
       font-weight: 600;
       color: var(--text-main);
       width: 100%;
@@ -407,12 +404,13 @@
     }
 
     .novel-card-meta {
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
     }
 
     .status-badge {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
+      font-weight: 500;
       padding: 2px 9px;
       border-radius: 99px;
       background: var(--accent-soft);
@@ -461,12 +459,12 @@
     }
 
     .meta-card-header h3 {
-      font-size: 1.15rem;
+      font-size: 1.02rem;
       color: var(--accent-light);
     }
 
     .meta-novel-title {
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 700;
       color: var(--text-main);
       margin-top: 2px;
@@ -479,14 +477,15 @@
     }
 
     .detail-label {
-      font-size: 0.82rem;
+      font-size: 0.75rem;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       color: var(--text-muted);
     }
 
     .detail-value {
-      font-size: 1rem;
+      font-size: 0.92rem;
       color: var(--text-main);
       line-height: 1.55;
       background: var(--bg-app);
@@ -511,7 +510,8 @@
     }
 
     .field-group label {
-      font-size: 0.86rem;
+      font-size: 0.82rem;
+      font-weight: 500;
       color: var(--text-muted);
     }
 
@@ -523,7 +523,7 @@
       border-radius: 8px;
       padding: 9px 11px;
       color: var(--text-main);
-      font-size: 0.98rem;
+      font-size: 0.92rem;
       width: 100%;
     }
 
@@ -535,7 +535,7 @@
     }
 
     .save-feedback {
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       color: var(--success);
       min-height: 18px;
     }
@@ -559,16 +559,17 @@
     }
 
     .reader-book-header h1 {
-      font-size: 1.9rem;
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
       margin-bottom: 8px;
     }
 
     .reader-book-header p {
       color: var(--text-muted);
-      font-size: 1rem;
+      font-size: 0.95rem;
       max-width: 580px;
       margin: 8px auto 0;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .reader-chapter {
@@ -576,13 +577,13 @@
     }
 
     .reader-chapter h2 {
-      font-size: 1.4rem;
+      font-size: 1.25rem;
       color: var(--accent-light);
       margin-bottom: 14px;
     }
 
     .reader-chapter-body {
-      font-size: 1.15rem;
+      font-size: 1.02rem;
       line-height: 1.85;
       white-space: pre-line;
       color: var(--text-main);
@@ -646,13 +647,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 700;
       flex-shrink: 0;
     }
 
     .chapter-title-text {
-      font-size: 1.06rem;
+      font-size: 0.98rem;
       font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
@@ -660,7 +661,7 @@
     }
 
     .chapter-sub {
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
       margin-top: 2px;
       display: flex;
@@ -700,8 +701,9 @@
     }
 
     .editor-title-input {
-      font-size: 1.65rem;
+      font-size: 1.45rem;
       font-weight: 600;
+      letter-spacing: -0.01em;
       background: transparent;
       border: none;
       color: var(--text-main);
@@ -715,7 +717,7 @@
 
     .editor-textarea {
       flex: 1;
-      font-size: 1.15rem;
+      font-size: 1.02rem;
       line-height: 1.85;
       background: transparent;
       border: none;
@@ -738,7 +740,7 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
     }
 
@@ -767,14 +769,14 @@
     }
 
     .lore-role {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--accent-light);
     }
 
     .lore-desc {
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
-      line-height: 1.5;
+      line-height: 1.55;
       white-space: pre-line;
     }
 
@@ -788,15 +790,15 @@
     }
 
     .panel-box h3 {
-      font-size: 1.22rem;
+      font-size: 1.12rem;
       margin-bottom: 6px;
     }
 
     .panel-box p {
-      font-size: 0.98rem;
+      font-size: 0.92rem;
       color: var(--text-muted);
       margin-bottom: 16px;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     .map-canvas-box {
@@ -811,7 +813,7 @@
       overflow: hidden;
       background: var(--bg-app);
       color: var(--text-muted);
-      font-size: 1rem;
+      font-size: 0.95rem;
     }
 
     .map-stage {
@@ -835,7 +837,7 @@
       border: 2px solid #fff;
       border-radius: 99px;
       padding: 2px 9px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       box-shadow: 0 4px 12px rgba(0,0,0,0.6);
       white-space: nowrap;
@@ -854,7 +856,7 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 7px 11px;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -889,7 +891,7 @@
     }
 
     .modal h3 {
-      font-size: 1.2rem;
+      font-size: 1.1rem;
     }
 
     .modal-actions {
@@ -971,7 +973,7 @@
         align-items: center;
         gap: 5px;
         padding: 6px 8px;
-        font-size: 0.85rem;
+        font-size: 0.82rem;
         width: auto;
         border-radius: 8px;
       }
@@ -993,7 +995,7 @@
       }
 
       .breadcrumb {
-        font-size: 1rem;
+        font-size: 0.96rem;
       }
 
       .content-area {
@@ -1065,9 +1067,9 @@
       </button>
     </nav>
 
-    <div class="cloud-pill" id="storageStatusPill" title="Ibnu Hazahanie">
+    <div class="cloud-pill" id="storageStatusPill" title="Cloud Sync">
       <span class="dot" id="storageDot"></span>
-      <span class="cloud-label" id="storageLabel">Ibnu Hazahanie</span>
+      <span class="cloud-label" id="storageLabel">Local Sync</span>
     </div>
   </aside>
 
@@ -1169,12 +1171,12 @@
         });
 
         dotEl.classList.add("cloud-active");
-        labelEl.textContent = "Ibnu Hazahanie";
+        labelEl.textContent = "Cloud Sync";
       } catch (e) {
-        labelEl.textContent = "Ibnu Hazahanie";
+        labelEl.textContent = "Local Sync";
       }
     } else {
-      labelEl.textContent = "Ibnu Hazahanie";
+      labelEl.textContent = "Local Sync";
     }
   </script>
 
@@ -1381,7 +1383,7 @@
         `;
 
         topbarActions.innerHTML = `
-          <button class="btn-secondary" onclick="window.print()">🖨 Print</button>
+          <button class="btn-secondary" onclick="window.print()">Print</button>
           <button class="btn-primary" onclick="openEditNovel(${novel.id})">Edit</button>
         `;
 
@@ -1482,7 +1484,7 @@
             </aside>
 
             <div>
-              <h3 style="margin-bottom:12px; font-size:1.15rem;">Chapters (${novel.chapters.length})</h3>
+              <h3 style="margin-bottom:12px; font-size:1.05rem;">Chapters (${novel.chapters.length})</h3>
               ${chaptersListHtml}
             </div>
           </div>
@@ -1500,7 +1502,7 @@
         `;
 
         topbarActions.innerHTML = `
-          <span id="saveIndicator" style="font-size:0.9rem; color:var(--text-muted);">Auto-save active</span>
+          <span id="saveIndicator" style="font-size:0.86rem; color:var(--text-muted);">Auto-save active</span>
         `;
 
         const initialWords = countWords(chapter.content);
@@ -1565,7 +1567,7 @@
               <div class="lore-card">
                 <div class="lore-card-top">
                   <div>
-                    <div style="font-weight:600; font-size:1.08rem;">${item.name}</div>
+                    <div style="font-weight:600; font-size:1rem;">${item.name}</div>
                     <div class="lore-role">${item.role || 'Lore Entry'}</div>
                   </div>
                   <button class="btn-secondary" style="padding:3px 8px; font-size:0.8rem;" onclick="deleteLore(${item.id})">✕</button>
@@ -1585,7 +1587,7 @@
 
         const pinsHtml = (state.mapPins || []).map(p => `
           <div class="map-pin" style="left:${p.x}%; top:${p.y}%;" title="${p.note || ''}" onclick="inspectPin(event, ${p.id})">
-            📍 ${p.label}
+            ${p.label}
           </div>
         `).join('');
 
@@ -1629,7 +1631,7 @@
             <h3>Workspace Settings</h3>
             <p>Export your full NovelArt workspace backup or reset local browser data. On phone browsers, use Share / Menu → <strong>Add to Home Screen</strong> to install NovelArt.</p>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <button class="btn-primary" onclick="exportBackup()">⬇ Export (.JSON)</button>
+              <button class="btn-primary" onclick="exportBackup()">Export (.JSON)</button>
               <button class="btn-secondary" style="color:var(--danger);" onclick="resetAllData()">Reset All Data</button>
             </div>
           </div>
